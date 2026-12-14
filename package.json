@@ -1,28 +1,40 @@
 {
-  "name": "astroship",
-  "type": "module",
-  "version": "0.0.1",
+  "name": "ontum-website",
+  "version": "0.0.0",
   "private": true,
+  "type": "module",
+  "description": "ontum.co: static Astro site on @ontum/ui",
+  "packageManager": "pnpm@11.1.2",
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro build",
+    "build": "astro build && rm -f dist/_astro/client.*.js",
     "preview": "astro preview",
-    "astro": "astro"
+    "check": "astro check",
+    "test": "node --test test/site.test.mjs test/claims.test.mjs test/proof.test.mjs test/build-fixture.test.mjs test/contact.test.mjs test/deploy.test.mjs test/images.test.mjs",
+    "gate": "node test/gate.mjs",
+    "rules:apply": "aws amplify update-app --app-id \"$AMPLIFY_APP_ID\" --custom-rules file://amplify/rules.json",
+    "contact:deploy": "Z=$(mktemp -d)/contact.zip && zip -j \"$Z\" contact/index.mjs && aws lambda update-function-code --function-name \"$CONTACT_FUNCTION\" --zip-file \"fileb://$Z\"",
+    "test:illustrate": "node --test test/illustrate.test.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^2.0.1",
-    "@astrojs/tailwind": "^5.0.0",
-    "@fontsource-variable/inter": "^5.0.5",
-    "@tailwindcss/typography": "^0.5.9",
-    "astro": "^3.0.3",
-    "astro-icon": "^0.8.1",
-    "astro-navbar": "^2.0.1",
-    "astro-seo": "^0.7.5",
-    "sharp": "^0.32.4",
-    "tailwindcss": "^3.3.3"
+    "@astrojs/react": "^5.0.0",
+    "@astrojs/sitemap": "^3.7.7",
+    "@ontum/ui": "link:./ontum-ui",
+    "@phosphor-icons/core": "^2.1.1",
+    "astro": "^7.4.14",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.170.0"
   },
   "devDependencies": {
-    "typescript": "^5.2.2"
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.65.2",
+    "typescript": "^5.6.0"
   }
 }

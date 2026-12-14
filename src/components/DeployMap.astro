@@ -1,0 +1,45 @@
+---
+// Deployments map: the land layer (/map.svg, built from src/data/map.ts) with one linked pin per place
+// in the deployments collection. Inline SVG, no JS, no style attributes (CSP).
+import { getCollection } from "astro:content";
+import { W, H, xy } from "../data/map";
+
+const all = await getCollection("deployments");
+const pins = all.flatMap((e) => {
+  const { place, sites, product } = e.data;
+  const pts = [...(place.lat != null && place.lng != null ? [{ name: place.name, lat: place.lat, lng: place.lng }] : []), ...sites];
+  return pts.map((p) => ({ ...xy(p.lat, p.lng), name: p.name, href: `/deployments/${e.id}`, product, deployment: e.data.crumb }));
+}).sort((a, b) => (a.product === "kosh" ? 0 : 1) - (b.product === "kosh" ? 0 : 1)); // Kul pins paint last, on top
+---
+<figure class="dmap">
+  <svg class="dmap__map" viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Map of Ontum deployments">
+    <image href="/map.svg" width={W} height={H} />
+    {pins.map((p) => (
+      <a href={p.href} aria-label={`${p.name}: ${p.deployment}`}>
+        <title>{p.name}</title>
+        <circle class={`dmap__pin dmap__pin--${p.product}`} cx={p.x} cy={p.y} r="8" />
+      </a>
+    ))}
+  </svg>
+  <figcaption class="dmap__key">
+    <span><i class="dmap__dot dmap__pin--kul"></i>Kul and Kavach</span>
+    <span><i class="dmap__dot dmap__pin--kosh"></i>Kosh, Ontum's earlier box</span>
+  </figcaption>
+</figure>
+
+<style>
+  .dmap { margin: 24px 0 0; }
+  .dmap__map { display: block; width: 100%; height: auto; border-radius: var(--ontum-radius-lg); border: 1px solid var(--ontum-border-soft); }
+  .dmap__pin { stroke: var(--ontum-indigo-900); stroke-width: 2.5; }
+  .dmap__pin--kul { fill: var(--ontum-mark); background: var(--ontum-mark); }
+  .dmap__pin--kosh { fill: var(--ontum-pink); background: var(--ontum-pink); }
+  .dmap a:hover .dmap__pin, .dmap a:focus-visible .dmap__pin { r: 12px; }
+  .dmap a:focus-visible { outline: none; }
+  .dmap a:focus-visible .dmap__pin { stroke: var(--ontum-focus); stroke-width: 4; }
+  /* phones: the map is ~1/3 scale, so the pins grow to stay visible and tappable */
+  @media (max-width: 599px) { .dmap__pin { r: 16px; stroke-width: 4; } .dmap a:hover .dmap__pin, .dmap a:focus-visible .dmap__pin { r: 20px; } }
+  .dmap__key { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; color: var(--ontum-text-2); font-size: 0.9375rem; }
+  .dmap__key span { display: inline-flex; align-items: center; gap: 8px; }
+  .dmap__dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ontum-indigo-900); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dmap__pin { stroke: var(--ontum-ink); } }
+</style>

@@ -1,0 +1,10 @@
+---
+const { crumbs } = Astro.props as { crumbs: { name: string; path: string }[] };
+---
+<nav class="ot-breadcrumb" aria-label="Breadcrumb">
+  <ol class="ot-breadcrumb__list">
+    {crumbs.map((c, i) => i < crumbs.length - 1
+      ? <li><a class="ot-breadcrumb__link" href={c.path}>{c.name}</a></li>
+      : <li aria-current="page">{c.name}</li>)}
+  </ol>
+</nav>

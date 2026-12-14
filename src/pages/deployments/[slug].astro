@@ -1,0 +1,68 @@
+---
+import { getCollection, render } from "astro:content";
+import { Section, Heading, Mark, Button, Stat, Quote } from "@ontum/ui";
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Img from "../../components/Img.astro";
+import { imageUrl } from "../../data/hero";
+import { cta } from "../../data/site";
+import * as ld from "../../data/schema";
+import { visibleQuotes, visibleHalves, rawImages } from "../../data/proof";
+import images from "../../data/images.json";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
+export async function getStaticPaths() {
+  return (await getCollection("deployments")).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const path = `/deployments/${entry.id}`;
+// hand-written <img> in the body goes through the same gate as the blog (cwd is the site root for every build)
+rawImages(entry.body ?? "", images, path, (f) => existsSync(join(process.cwd(), f)));
+const crumbs = [{ name: "Home", path: "/" }, { name: "Deployments", path: "/deployments" }, { name: d.crumb, path }];
+const halves = visibleHalves(d.halves);
+const quotes = visibleQuotes(d.quotes);
+const jsonLd = [ld.deployment({ title: d.h1 + (d.h1Mark ? " " + d.h1Mark : ""), description: d.description, path, updated: d.updated, place: d.place, partners: d.partners, image: d.photos[0] && await imageUrl(d.photos[0]) }), ld.breadcrumbs(crumbs)];
+let tone = 0;
+const next = () => (tone++ % 2 === 0 ? "white" : "paper") as "white" | "paper";
+---
+<Base title={d.title} description={d.description} path={path} jsonLd={jsonLd}>
+  <PageHero crumbs={crumbs} h1={d.h1} h1Mark={d.h1Mark} lede={d.lede} answer={d.answer} image={d.photos[0]} />
+
+  {(d.stats.length > 0 || d.partners.length > 0 || d.period) && (
+    <Section tone={next()} id="facts">
+      <dl class="stack">
+        <div><dt>Where</dt><dd>{d.place.name}, {d.place.country}</dd></div>
+        {d.period && <div><dt>When</dt><dd>{d.period}</dd></div>}
+        {d.partners.length > 0 && <div><dt>Partners</dt><dd>{d.partners.join(", ")}</dd></div>}
+      </dl>
+      {d.stats.length > 0 && <div class="grid">{d.stats.map((s) => <Stat label={s.label} value={s.value} />)}</div>}
+    </Section>
+  )}
+
+  {halves.map((h) => (
+    <Section tone={next()} id={h.key}>
+      <Heading level={2} size="xl">{h.title}</Heading>
+      <p class="prose">{h.text}</p>
+      {h.stats.length > 0 && <div class="grid">{h.stats.map((s) => <Stat label={s.label} value={s.value} />)}</div>}
+    </Section>
+  ))}
+
+  {d.photos.length > 1 && (
+    <Section tone={next()} id="photos">
+      <div class="gallery">{d.photos.slice(1).map((id) => <Img id={id} sizes="(min-width: 960px) 360px, (min-width: 600px) 50vw, 100vw" />)}</div>
+    </Section>
+  )}
+
+  {entry.body?.trim() && (
+    <Section tone={next()} id="story"><div class="prose"><Content /></div></Section>
+  )}
+
+  {quotes.length > 0 && (
+    <Section tone={next()} id="quotes">
+      <div class="grid">{quotes.map((q) => <Quote name={q.name} role={q.role} org={q.org}>{q.text}</Quote>)}</div>
+    </Section>
+  )}
+</Base>

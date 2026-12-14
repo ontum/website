@@ -1,0 +1,13 @@
+// Static preview of the built site on Cloudflare Workers (assets only, no Worker code).
+// Deploy: pnpm build && npx wrangler@4.173.1 deploy
+{
+  "$schema": "https://unpkg.com/wrangler@4.173.1/config-schema.json",
+  "name": "ontum-website",
+  "compatibility_date": "2026-12-11",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash", // pages are about.html, blog.html: /about serves them
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "ontum.nisdis.com", "custom_domain": true }]
+}

@@ -1,0 +1,19 @@
+---
+// The one way to put an image on a page. Looks the id up in src/data/images.json and refuses (fails the build) unless imageAllowed() passes.
+// Do not enable Astro's image.layout: it emits style= attributes, which the CSP rejects.
+import { Picture } from "astro:assets";
+import images from "../data/images.json";
+import { imageAllowed } from "../data/proof";
+
+interface Props { id: string; sizes: string; priority?: boolean; class?: string }
+const { id, sizes, priority = false, class: cls } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>("/src/assets/**/*.{jpg,png}", { eager: true });
+const entry = imageAllowed(id, images, Astro.url.pathname, (f) => `/${f}` in files);
+const src = files[`/${entry.file}`].default;
+// Never upscale: only the widths the source can fill, plus the source's own width.
+const widths = [...[480, 640, 800, 1200, 1600].filter((w) => w < src.width), src.width];
+---
+<figure class={cls}>
+  <Picture src={src} formats={["avif", "webp"]} widths={widths} sizes={sizes} alt={entry.alt} priority={priority} data-img={id} />
+  {entry.caption && <figcaption>{entry.caption}</figcaption>}
+</figure>

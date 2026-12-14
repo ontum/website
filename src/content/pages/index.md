@@ -1,0 +1,55 @@
+---
+path: "/"
+ld: home
+media: [map]
+title: "Ontum: learning without internet, and proof it worked"
+description: "Ontum builds Kul, a learning box that works with no internet. We also make OnBoardAI and Kavach. Piloted in Uganda."
+image: "jinja-group"
+h1: "Learning with or"
+h1Mark: "without internet."
+lede: "Technology for learners the internet has not reached, with the records to show funders what changed."
+answer: "Ontum is a Bangalore company that builds technology for learners the internet has not reached. Kul is our learning box: it makes its own Wi-Fi and runs lessons on learners' own phones. We also make OnBoardAI, a mentor for job seekers, and Kavach, which manages Android devices."
+secondary: { label: "See Kul", href: "/kul" }
+cardsTitle: "Start here"
+cards:
+  - title: "Funders and NGOs"
+    text: "Run a learning programme where there is no connection, and see learner-wise records of what changed."
+    href: "/ngos"
+    image: "jinja-setup"
+  - title: "Schools and knowledge centres"
+    image: "home-schools"
+    text: "Give a classroom a full learning platform on the phones and TV you already have."
+    href: "/schools"
+  - title: "Learners and upskillers"
+    image: "home-learners"
+    text: "An AI mentor that guides you through skill-based learning."
+    href: "/onboardai"
+steps: []
+features:
+  - title: "Kul"
+    text: "A palm-sized box with its own Wi-Fi. Lessons run from the box, tracked with xAPI."
+    href: "/kul"
+    image: "kul-box-render"
+  - title: "OnBoardAI"
+    text: "An AI mentor for students and job seekers."
+    href: "/onboardai"
+    image: "onboardai-hero"
+  - title: "Kavach"
+    text: "Lock, monitor and message the Android devices you hand out."
+    href: "/kavach"
+    image: "kavach-hero"
+  - title: "Content services"
+    image: "home-content"
+    text: "Courses and training content built for your learners."
+    href: "/content-services"
+featuresTitle: "What we build"
+faqs:
+  - q: "What does Ontum do?"
+    a: "Ontum builds learning technology for places with little or no internet. Our main product is Kul, a box that creates its own Wi-Fi and serves lessons to learners' own devices."
+  - q: "Where has Kul been used?"
+    a: "Kul has been used for teacher training in Jinja, Uganda, with Aprender and JET across four schools."
+  - q: "How do I get in touch?"
+    a: "Email info@ontum.co and we will reply with next steps."
+cites:
+  - "labs/localbox/docs/research/ontum-website-deck-content.md:62-63"
+---

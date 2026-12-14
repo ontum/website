@@ -1,0 +1,23 @@
+---
+// The Kul tour: controls, poster first, preload none (nothing is fetched until play), no autoplay. Zero JS.
+import { getImage } from "astro:assets";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { MediaFrame } from "@ontum/ui";
+import images from "../data/images.json";
+import { imageAllowed } from "../data/proof";
+
+const path = Astro.url.pathname;
+const files = import.meta.glob<{ default: ImageMetadata }>("/src/assets/**/*.png", { eager: true });
+const poster = imageAllowed("kul-tour-poster", images, path, (f) => `/${f}` in files);
+const posterSrc = files[`/${poster.file}`].default;
+const posterUrl = (await getImage({ src: posterSrc, format: "webp", width: posterSrc.width })).src;
+const exists = (f: string) => existsSync(join(process.cwd(), f));
+const av1 = imageAllowed("kul-tour-av1", images, path, exists), h264 = imageAllowed("kul-tour-h264", images, path, exists);
+---
+<MediaFrame ratio="9x16" caption={av1.caption} captionId="kul-tour-cap" class="tour">
+  <video controls muted playsinline loop preload="none" width="720" height="1280" poster={posterUrl} aria-describedby="kul-tour-cap">
+    <source src={av1.file.slice("public".length)} type='video/webm; codecs="av01.0.05M.08"' />
+    <source src={h264.file.slice("public".length)} type="video/mp4" />
+  </video>
+</MediaFrame>

@@ -1,0 +1,23 @@
+# Amplify Hosting build. The @ontum/ui package is a local link: build it before the site.
+# Branch env vars (PUBLIC_CONTACT_URL, PUBLIC_PLAUSIBLE_DOMAIN, PUBLIC_NOINDEX) are set in the Amplify console, never here. See DEPLOY.md.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - corepack enable
+        - pnpm --dir ontum-ui install --frozen-lockfile
+        - pnpm --dir ontum-ui build
+        - pnpm install --frozen-lockfile
+    build:
+      commands:
+        - pnpm build
+        - pnpm test
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
+# customHttp.yml (headers, CSP, cache rules) is picked up from the repo root.

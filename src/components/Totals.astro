@@ -1,0 +1,13 @@
+---
+import { Stat } from "@ontum/ui";
+import totals from "../data/totals.json";
+import { confirmedTotals, asOfLabel, type Total } from "../data/proof";
+// Strict by default: asking for an unconfirmed key throws and fails the build. `optional` shows only what is confirmed.
+const { keys, optional = false } = Astro.props as { keys: string[]; optional?: boolean };
+const items = confirmedTotals(totals as Total[], keys, optional);
+---
+{items.length > 0 && (
+  <div class="grid totals">
+    {items.map((t) => <Stat label={t.label} value={t.value.toLocaleString("en-IN")} delta={asOfLabel(t)} />)}
+  </div>
+)}

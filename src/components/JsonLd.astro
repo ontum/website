@@ -1,0 +1,5 @@
+---
+// '<' is escaped so no string can close the script tag. JSON-LD is data, not executed.
+const { data } = Astro.props;
+---
+<script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />

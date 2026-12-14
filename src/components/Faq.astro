@@ -1,0 +1,6 @@
+---
+const { faqs } = Astro.props as { faqs: { q: string; a: string }[] };
+---
+<div class="faq-wrap"><div class="ot-faq">
+  {faqs.map((f) => <details class="ot-faq__item"><summary class="ot-faq__q">{f.q}</summary><p class="ot-faq__a">{f.a}</p></details>)}
+</div></div>

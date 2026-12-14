@@ -1,0 +1,53 @@
+---
+import { getCollection } from "astro:content";
+import { Section, Heading, Mark, Button, Card } from "@ontum/ui";
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Faq from "../../components/Faq.astro";
+import { cta } from "../../data/site";
+import * as ld from "../../data/schema";
+
+export async function getStaticPaths() {
+  return (await getCollection("compare")).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const path = `/compare/${entry.id}`;
+const crumbs = [{ name: "Home", path: "/" }, { name: "Compare", path: "/compare" }, { name: d.crumb, path }];
+const sources = [...new Set(d.rows.map((r) => r.otherSrc))];
+const jsonLd = [ld.webPage({ name: d.title, description: d.description, path }), ld.breadcrumbs(crumbs), ...(d.faqs.length ? [ld.faqPage(d.faqs)] : [])];
+---
+<Base title={d.title} description={d.description} path={path} jsonLd={jsonLd}>
+  <PageHero crumbs={crumbs} h1={d.h1} h1Mark={d.h1Mark} lede={d.lede} answer={d.answer} />
+
+  <Section tone="white" id="table">
+    <Heading level={2} size="xl">Side by side</Heading>
+    <div class="table-wrap" role="region" aria-label="Comparison table" tabindex="0">
+      <table class="ot-table">
+        <thead><tr><th scope="col">&nbsp;</th><th scope="col">Kul</th><th scope="col">{d.vendor}</th></tr></thead>
+        <tbody>
+          {d.rows.map((r) => <tr><th scope="row">{r.aspect}</th><td>{r.kul}<small class="src">Source: {r.kulSrc}</small></td><td>{r.other}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">
+      About {d.vendor}: checked against {sources.map((s, i) => <>{i > 0 && ", "}<a href={s} rel="noopener">{s}</a></>)} on {d.accessed}.
+      Their product may have changed since.
+    </p>
+  </Section>
+
+  <Section tone="paper" id="when">
+    <Heading level={2} size="xl">Which fits</Heading>
+    <div class="when">
+      <Card><Heading level={3} size="md">Choose Kul if</Heading><ul>{d.kulWhen.map((w) => <li>{w}</li>)}</ul></Card>
+      <Card><Heading level={3} size="md">Choose {d.vendor} if</Heading><ul>{d.otherWhen.map((w) => <li>{w}</li>)}</ul></Card>
+    </div>
+  </Section>
+
+  {d.faqs.length > 0 && (
+    <Section tone="white" id="faq" width="narrow">
+      <Heading level={2} size="xl">Questions</Heading>
+      <Faq faqs={d.faqs} />
+    </Section>
+  )}
+</Base>

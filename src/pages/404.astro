@@ -1,15 +1,12 @@
 ---
-import Container from "@components/container.astro";
-import Layout from "@layouts/Layout.astro";
+import { Section, Heading, Mark, Button } from "@ontum/ui";
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
 ---
-
-<Layout title="404 Not Found">
-  <Container>
-    <div class="min-h-[calc(100vh-16rem)] flex items-center justify-center">
-      <div class="mt-16 text-center">
-        <h1 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">404</h1>
-        <p class="text-lg mt-4 text-slate-600">Page not found.</p>
-      </div>
-    </div>
-  </Container>
-</Layout>
+<Base title="Page not found | Ontum" description="This page does not exist. Go to the Ontum home page or write to info@ontum.co." path="/404" noindex>
+  <Section tone="paper" id="hero">
+    <Heading level={1} size="display" lede="The page you asked for is not here.">That page <Mark>is not here.</Mark></Heading>
+    <p>The link may be old or mistyped. Start from the home page, or write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    <div class="hero-actions"><Button variant="mark" size="lg" href="/">Go to the home page</Button></div>
+  </Section>
+</Base>

@@ -1,0 +1,18 @@
+[
+  { "key": "teachers", "value": 84, "label": "teachers trained",
+    "source": "LRS dashboard, superuser home: clientNumbers().teachers summed over fcdc (22) and aprender (62), test data hidden. Read from the local builds dated 2026-10-12.",
+    "asOf": "2026-10-12", "confirmedBy": null, "confirmedAt": null },
+  { "key": "records", "value": 10891, "label": "learning records (xAPI statements)",
+    "source": "LRS dashboard, kpis().statements summed over fcdc (4,251) and aprender (6,640), test data hidden. Local builds dated 2026-10-12.",
+    "asOf": "2026-10-12", "confirmedBy": null, "confirmedAt": null },
+  { "key": "completions", "value": 709, "label": "lessons completed",
+    "source": "LRS dashboard, clientNumbers().finished summed over fcdc (142) and aprender (567), test data hidden. Local builds dated 2026-10-12.",
+    "asOf": "2026-10-12", "confirmedBy": null, "confirmedAt": null },
+  { "key": "schools", "value": 34, "label": "schools",
+    "source": "FCDC Kenya 30: confirmed by the user on 2026-12-08 (12 counties), recorded in ONTUM-WEBSITE-PLAN.md, commit a7efc17a. For comparison, the local FCDC dashboard build dated 2026-10-12 counts 18 distinct schools, and ontum-website-research.md:147 records 17 at its 2026-10-04 snapshot. Jinja 4: confirmed by the user on 2026-12-09 (the Jinja page says 4 schools). The aprender dashboard shows 8, kept here as a note only. The Kenya page must equal parts.fcdc.",
+    "parts": { "fcdc": 30, "jinja": 4 },
+    "asOf": "2026-10-12", "confirmedBy": null, "confirmedAt": null },
+  { "key": "boxes", "value": 21, "label": "boxes in use",
+    "source": "LRS dashboard, clientNumbers().boxes (boxes with any app or lesson time) summed over fcdc (16) and aprender (5), test data hidden. Local builds dated 2026-10-12.",
+    "asOf": "2026-10-12", "confirmedBy": null, "confirmedAt": null }
+]

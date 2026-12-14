@@ -1,0 +1,51 @@
+---
+// The page opening, shared by every answer-first page: slim breadcrumb bar, split hero (H1, one sub-line, CTAs, at most one price),
+// then the 40-60 word answer as an "In short" block (kept in HTML for AEO; it never sits inside the hero).
+import { Section, Heading, Hero, Mark, Button, Stat, Logo } from "@ontum/ui";
+import Breadcrumb from "./Breadcrumb.astro";
+import Img from "./Img.astro";
+import Connect from "./Connect.astro";
+import { cta as defaultCta } from "../data/site";
+interface Props {
+  crumbs: { name: string; path: string }[];
+  h1: string; h1Mark?: string; lede: string; answer: string;
+  secondary?: { label: string; href: string };
+  price?: { label: string; value: string; note: string };
+  image?: string;
+  imageBelow?: boolean; // illustration full-width under the hero instead of beside it (keeps a long H1 to 2 lines)
+  cta?: boolean;
+  logo?: boolean; // the Ontum logo as the hero visual (About)
+  connect?: boolean; // the Kul connectivity scene full width under the hero (/products)
+  shortTitle?: string;
+}
+const { crumbs, h1, h1Mark, lede, answer, secondary, price, image, imageBelow, cta = true, logo = false, connect = false, shortTitle = "In short" } = Astro.props;
+---
+{crumbs.length > 0 && <div class="crumbbar"><div class="crumbbar__in"><Breadcrumb crumbs={crumbs} /></div></div>}
+<Section tone="paper" id="hero" data-layout="split" width="wide">
+  <Hero>
+    <div>
+      <Heading level={1} size="hero" lede={lede}>{h1}{h1Mark && " "}{h1Mark && <Mark>{h1Mark}</Mark>}</Heading>
+      {cta && (
+        <div class="hero-actions">
+          <Button variant="mark" size="lg" href={defaultCta.href}>{defaultCta.label}</Button>
+          {secondary && <Button variant="secondary" size="lg" href={secondary.href}>{secondary.label}</Button>}
+        </div>
+      )}
+      {price && <div class="price"><Stat label={price.label} value={price.value} delta={price.note} /></div>}
+    </div>
+    {logo && <div class="hero-logo"><Logo title="" /></div>}
+    {image && !imageBelow && <Img id={image} sizes="(min-width: 900px) 40vw, calc(100vw - 48px)" priority />}
+  </Hero>
+  {connect && <div class="hero-connect"><Connect eager /></div>}
+  {image && imageBelow && <div class="hero-below"><Img id={image} sizes="(min-width: 1240px) 1192px, calc(100vw - 48px)" priority /></div>}
+</Section>
+<Section tone="paper" id="short" width="wide" className="short">
+  <h2>{shortTitle}</h2>
+  <p class="answer">{answer}</p>
+</Section>
+<style>
+  .hero-below { margin-top: 40px; max-width: 880px; }
+  .hero-connect { margin-top: 40px; }
+  .hero-logo { display: grid; place-items: center; color: var(--ontum-heading); }
+  .hero-logo :global(svg) { width: min(100%, 480px); height: auto; }
+</style>

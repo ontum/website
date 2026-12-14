@@ -1,0 +1,32 @@
+---
+// Bento wall: a 4-column grid whose tiles fill every cell (no orphan), each tile one whole-tile link, varied backgrounds from the
+// secondary palette. One composition per item count; a page never repeats a composition (copyLint). Other counts: use the list layout.
+import { Bento, BentoTile } from "@ontum/ui";
+import Img from "./Img.astro";
+import { COMPOSITIONS } from "../data/bento";
+interface Item { title: string; text: string; href?: string; image?: string; icon?: string; tone?: "sky" | "indigo" | "mint" | "sand" | "lav" | "paper" }
+const { items, offset = 0 } = Astro.props as { items: Item[]; offset?: number };
+const TONES = ["sky", "indigo", "mint", "sand", "lav", "sky"] as const;
+const [name, spans] = COMPOSITIONS[items.length];
+// Phosphor icons inlined as SVG at build time: no JS, no request.
+const ICONS = import.meta.glob("/node_modules/@phosphor-icons/core/assets/regular/*.svg", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const icon = (n: string) => ICONS[`/node_modules/@phosphor-icons/core/assets/regular/${n}.svg`] ?? (() => { throw new Error(`Tiles: no Phosphor icon "${n}"`); })();
+---
+<Bento data-items={items.length} data-composition={name}>
+  {/* Two branches on purpose: Astro passes a named slot even when its expression is false, which gave text tiles an empty media box. */}
+  {items.map((it, i) => it.image ? (
+    <BentoTile title={it.title} href={it.href} span={spans[i] as any} tone={it.tone ?? TONES[(i + offset) % TONES.length]}>
+      <Img slot="media" id={it.image} sizes="(min-width: 900px) 50vw, 100vw" />
+      <p>{it.text}</p>
+    </BentoTile>
+  ) : (
+    <BentoTile title={it.title} href={it.href} span={spans[i] as any} tone={it.tone ?? TONES[(i + offset) % TONES.length]}>
+      {it.icon && <span class="tile-icon" aria-hidden="true" set:html={icon(it.icon)} />}
+      <p>{it.text}</p>
+    </BentoTile>
+  ))}
+</Bento>
+<style>
+  .tile-icon { display: block; order: -1; margin-bottom: auto; }
+  .tile-icon :global(svg) { width: 56px; height: 56px; fill: currentColor; opacity: .85; }
+</style>

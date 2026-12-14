@@ -1,0 +1,52 @@
+---
+import "@ontum/ui/styles.css";
+import "../styles/site.css";
+import { Footer } from "@ontum/ui";
+import { SiteHeader } from "../components/SiteHeader";
+import JsonLd from "../components/JsonLd.astro";
+import { site, headerLinks, brandHref, cta, footerColumns } from "../data/site";
+
+interface Props { title: string; description: string; path: string; jsonLd?: object[]; noindex?: boolean }
+const { title, description, path, jsonLd = [], noindex = false } = Astro.props;
+const canonical = site.url + path;
+// scripts/og.mjs renders public/og/<slug>.png for every page: "/" is home, otherwise the path with "/" as "-".
+const slug = path === "/" ? "home" : path.slice(1).replace(/\//g, "-");
+const og = `${site.url}/og/${slug}.png`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {(site.noindex || noindex) && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={og} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {jsonLd.map((d) => <JsonLd data={d} />)}
+    {site.plausibleDomain && <script defer data-domain={site.plausibleDomain} src={site.plausibleSrc}></script>}
+  </head>
+  <body>
+    <div class="site">
+      <SiteHeader brandHref={brandHref} links={headerLinks} current={path} cta={cta} />
+      <main><slot /></main>
+      <Footer brandHref={brandHref} columns={footerColumns} legal={`© ${site.legalName}. ${site.address}`} />
+    </div>
+  </body>
+</html>

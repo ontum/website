@@ -1,0 +1,138 @@
+/* Palette: copied verbatim from docs/Ontum Brand Showcase.html :root (test/package.test.mjs checks it). */
+:root {
+  --ontum-indigo-900: #293171;
+  --ontum-indigo-600: #4256a2;
+  --ontum-indigo-050: #e8eaf5;
+  --ontum-paper:      #f5f4f4;
+  --ontum-yellow:     #ffda3f;
+  --ontum-pink:       #ecb1b5;
+  --ontum-mint:       #96d1ce;
+  --ontum-sand:       #e2cda2;
+  --ontum-rose:       #d97384;
+  --ontum-teal-700:   #4c8582;
+  --ontum-slate-700:  #4a6074;
+  --ontum-sky-300:    #95bbde;
+  --ontum-lavender:   #9e9be8;
+  --ontum-white:      #ffffff;
+  --ontum-ink:        #1a1d3a;
+  --ontum-ink-2:      #4a4f6e;
+  --ontum-ink-3:      #8a8fa6; /* borders and icons only; text uses --ontum-text-3 (AA) */
+  --ontum-line:       #dcdfe9;
+  --ontum-line-soft:  #ececf2;
+
+  /* Literals the showcase uses outside its palette */
+  --ontum-yellow-hover: #ffd11a;
+  --ontum-indigo-100:   #c7c9e3;
+  --ontum-indigo-800:   #333c85; /* card surface on the indigo band: indigo-100 and pink text stay >= 5:1 on it */
+  --ontum-on-mint:      #1a3a39;
+  --ontum-on-pink:      #5a1a25;
+  --ontum-on-sand:      #4a3a14;
+
+  --ontum-font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ontum-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radius system: media and tiles use 2xl (16px), controls (buttons, inputs) use lg (10px). Nothing else on a page. */
+  --ontum-radius-sm: 6px;
+  --ontum-radius-md: 8px;
+  --ontum-radius-lg: 10px;
+  --ontum-radius-xl: 14px;
+  --ontum-radius-2xl: 16px;
+  --ontum-radius-pill: 999px;
+  --ontum-shadow-card: 0 1px 2px rgba(41, 49, 113, 0.06), 0 0 0 1px rgba(41, 49, 113, 0.04);
+  --ontum-shadow-hero: 0 4px 12px rgba(41, 49, 113, 0.18);
+  --ontum-motion: 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Scroll reveals (transform and opacity only). Same curve as --ontum-motion. */
+  --ontum-motion-reveal-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Hero headline (Heading size="hero"). */
+  --ontum-fs-display-xl: clamp(30px, 5.4vw, 68px);
+  --ontum-fs-lede: 18px;
+  --ontum-fs-title-sm: 1.25rem;
+  --ontum-fs-title-md: 1.375rem;
+}
+
+/* Semantic layer: components use only these. Light theme (also re-asserts light inside a dark ancestor). */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --ontum-bg: var(--ontum-paper);
+  --ontum-surface: var(--ontum-white);
+  --ontum-surface-sunk: var(--ontum-indigo-050);
+  --ontum-text: var(--ontum-ink);
+  --ontum-text-2: var(--ontum-ink-2);
+  --ontum-text-3: #656a88; /* AA-safe ink-3 for text (differs from showcase on purpose) */
+  --ontum-border: var(--ontum-line);
+  --ontum-border-strong: var(--ontum-ink-3); /* form control edges: >= 3:1 non-text contrast */
+  --ontum-border-soft: var(--ontum-line-soft);
+  --ontum-accent: var(--ontum-indigo-600);
+  --ontum-accent-hover: var(--ontum-indigo-900);
+  --ontum-on-accent: var(--ontum-white);
+  --ontum-accent-soft: var(--ontum-indigo-050);
+  --ontum-heading: var(--ontum-indigo-900);
+  --ontum-logo: #110056; /* wordmark navy from the logo artwork */
+  --ontum-mark: var(--ontum-yellow);
+  --ontum-mark-hover: var(--ontum-yellow-hover);
+  --ontum-on-mark: var(--ontum-indigo-900);
+  --ontum-ok-bg: var(--ontum-mint);
+  --ontum-ok-fg: var(--ontum-on-mint);
+  --ontum-warn-bg: var(--ontum-yellow);
+  --ontum-warn-fg: var(--ontum-indigo-900);
+  --ontum-error-bg: var(--ontum-pink);
+  --ontum-error-fg: var(--ontum-on-pink);
+  --ontum-info-bg: var(--ontum-indigo-050);
+  --ontum-info-fg: var(--ontum-indigo-900);
+  --ontum-paused-bg: var(--ontum-sand);
+  --ontum-paused-fg: var(--ontum-on-sand);
+  /* Text-safe in-hue variants (>= 4.5:1 on white) for 12px delta text; brand teal/rose stay for fills. */
+  --ontum-stat-good: #3f716f;
+  --ontum-stat-warn: #b3425a;
+  --ontum-error-text: var(--ontum-stat-warn);
+  --ontum-focus: var(--ontum-indigo-600);
+}
+
+/* Badges and Callouts keep their light pastel fills in dark on purpose (they read as pills/notes on the dark surface; their fg/bg pairs are fixed and AA on their own). */
+/* PROPOSED dark theme: derived from the brand, not designer-approved. Only the semantic layer changes. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ontum-bg: var(--ontum-ink);
+  --ontum-surface: #242850;
+  --ontum-surface-sunk: #20244a;
+  --ontum-text: var(--ontum-paper);
+  --ontum-text-2: var(--ontum-indigo-100);
+  --ontum-text-3: #a4a8c4;
+  --ontum-border: #3a3f6e;
+  --ontum-border-soft: #2e3260;
+  --ontum-accent: var(--ontum-lavender);
+  --ontum-accent-hover: var(--ontum-indigo-100);
+  --ontum-on-accent: var(--ontum-ink);
+  --ontum-accent-soft: #2e3260;
+  --ontum-heading: var(--ontum-white);
+  --ontum-logo: var(--ontum-white);
+  --ontum-stat-good: var(--ontum-mint);
+  --ontum-stat-warn: var(--ontum-pink);
+  --ontum-error-text: var(--ontum-pink);
+  --ontum-focus: var(--ontum-lavender);
+}
+
+/* The same PROPOSED dark tokens, following the visitor's system setting. A page can still force light with data-theme="light". */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ontum-bg: var(--ontum-ink);
+    --ontum-surface: #242850;
+    --ontum-surface-sunk: #20244a;
+    --ontum-text: var(--ontum-paper);
+    --ontum-text-2: var(--ontum-indigo-100);
+    --ontum-text-3: #a4a8c4;
+    --ontum-border: #3a3f6e;
+    --ontum-border-soft: #2e3260;
+    --ontum-accent: var(--ontum-lavender);
+    --ontum-accent-hover: var(--ontum-indigo-100);
+    --ontum-on-accent: var(--ontum-ink);
+    --ontum-accent-soft: #2e3260;
+    --ontum-heading: var(--ontum-white);
+    --ontum-logo: var(--ontum-white);
+    --ontum-stat-good: var(--ontum-mint);
+    --ontum-stat-warn: var(--ontum-pink);
+    --ontum-error-text: var(--ontum-pink);
+    --ontum-focus: var(--ontum-lavender);
+  }
+}

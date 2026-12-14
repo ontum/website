@@ -1,0 +1,23 @@
+[
+  { "source": "/products-kul", "target": "/kul", "status": "301" },
+  { "source": "/products-kosh", "target": "/deployments/kosh", "status": "301" },
+  { "source": "/products-kavach", "target": "/kavach", "status": "301" },
+  { "source": "/products-ai-services", "target": "/content-services", "status": "301" },
+  { "source": "/software-solutions", "target": "/", "status": "301" },
+  { "source": "/projects-6", "target": "/deployments", "status": "301" },
+  { "source": "/case-study-kul", "target": "/deployments/jinja-uganda", "status": "301" },
+  { "source": "/case-study-kosh", "target": "/deployments/kosh", "status": "301" },
+  { "source": "/case-study-kavach", "target": "/deployments/drishti-goa", "status": "301" },
+  { "source": "/inquiry-services-page", "target": "/contact", "status": "301" },
+  { "source": "/book-online", "target": "/contact?type=demo", "status": "301" },
+  { "source": "/website", "target": "/", "status": "301" },
+  { "source": "/privacy-policy", "target": "/privacy", "status": "301" },
+  { "source": "/post/when-the-internet-isn-t-an-option-learning-shouldn-t-stop-either", "target": "/blog/when-the-internet-isnt-an-option", "status": "301" },
+  { "source": "/post/why-does-an-ed-tech-start-up-want-to-improve-classrooms", "target": "/blog/why-an-edtech-startup-wants-better-classrooms", "status": "301" },
+  { "source": "/post/principals-with-principles", "target": "/blog/principals-with-principles", "status": "301" },
+  { "source": "/post/lost-in-instructions", "target": "/blog/lost-in-instructions", "status": "301" },
+  { "source": "/post/living-jewellery-lessons-from-gold-covered-artifacts", "target": "/blog", "status": "301" },
+  { "source": "/post/ontum-s-first-intern-writes", "target": "/blog", "status": "301" },
+  { "source": "/blog/categories/<*>", "target": "/blog", "status": "301" },
+  { "source": "/<*>", "target": "/404.html", "status": "404" }
+]

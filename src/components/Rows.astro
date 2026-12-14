@@ -1,0 +1,9 @@
+---
+// Compact two-column list (headline left, one line right). The list layout family: stacked on phones, no card boxes.
+interface Item { title: string; text: string; href?: string }
+const { items, ordered = false } = Astro.props as { items: Item[]; ordered?: boolean };
+const Tag = ordered ? "ol" : "ul";
+---
+<Tag class="rows" role="list">
+  {items.map((it) => <li class:list={{ "rows--link": !!it.href }}><h3>{it.href ? <a href={it.href}>{it.title}</a> : it.title}</h3><p>{it.text}</p></li>)}
+</Tag>

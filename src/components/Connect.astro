@@ -1,0 +1,47 @@
+---
+import FxLoader from "./FxLoader.astro";
+// The connectivity scene: the Kul box with a TV, projector, laptop, tablet and phone, linked by arcs with yellow pulses.
+// Zero JS: still pictures (light and dark, 16:9 and 4:5) with a muted loop video over them. The video's own <source media> lists decide
+// whether it ever loads: only from 900px up, with motion allowed. Phones and reduced motion keep the still and fetch no video.
+// The one script (P4, fx-loader) may swap in the live scene; this markup is the poster and the no-JS state.
+import { getImage } from "astro:assets";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { MediaFrame } from "@ontum/ui";
+import images from "../data/images.json";
+import { imageAllowed } from "../data/proof";
+
+const path = Astro.url.pathname;
+const { eager = false } = Astro.props as { eager?: boolean }; // eager: above the fold (hero), so no lazy load
+const files = import.meta.glob<{ default: ImageMetadata }>("/src/assets/**/*.png", { eager: true });
+const MOTION = "(min-width: 900px) and (prefers-reduced-motion: no-preference)";
+const variants = [
+  { id: "kul-connect-dark-tall", media: "(max-width: 899px) and (prefers-color-scheme: dark)" },
+  { id: "kul-connect-dark-wide", media: "(prefers-color-scheme: dark)" },
+  { id: "kul-connect-light-tall", media: "(max-width: 899px)" },
+  { id: "kul-connect-light-wide", media: "" },
+];
+const built = await Promise.all(variants.map(async (v) => {
+  const entry = imageAllowed(v.id, images, path, (f) => `/${f}` in files);
+  const src = files[`/${entry.file}`].default;
+  const [avif, webp] = await Promise.all(["avif", "webp"].map((format) => getImage({ src, format: format as "avif" | "webp", width: src.width })));
+  return { ...v, entry, avif, webp, w: src.width, h: src.height };
+}));
+const fallback = built[3];
+const loops = ["dark", "light"].flatMap((theme) => [["av1", "webm", 'video/webm; codecs="av01.0.05M.08"'], ["h264", "mp4", "video/mp4"]].map(([codec, ext, type]) => {
+  const id = `kul-connect-${theme}-${codec}`;
+  const e = imageAllowed(id, images, path, (f) => existsSync(join(process.cwd(), f)));
+  return { src: e.file.slice("public".length), type, media: theme === "dark" ? `${MOTION} and (prefers-color-scheme: dark)` : MOTION };
+}));
+---
+<MediaFrame class="fx" data-fx="connect" ratio="16x9" ratioNarrow="4x5" caption={fallback.entry.caption}>
+  <picture>
+    {built.flatMap((v) => [v.avif, v.webp].map((s, i) => <source media={v.media || undefined} srcset={s.src} type={i === 0 ? "image/avif" : "image/webp"} />))}
+    <img src={fallback.webp.src} width={fallback.w} height={fallback.h} alt={fallback.entry.alt} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} decoding="async" data-img={fallback.id} />
+  </picture>
+  <video autoplay muted loop playsinline preload="none" width="1280" height="720" aria-hidden="true">
+    {loops.map((l) => <source src={l.src} type={l.type} media={l.media} />)}
+  </video>
+  <button type="button" hidden data-fx-go class="fx-go">View in 3D</button>
+</MediaFrame>
+<FxLoader />

@@ -1,0 +1,16 @@
+---
+import { Section, Heading, Mark, Button } from "@ontum/ui";
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import * as ld from "../../data/schema";
+
+const crumbs = [{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }, { name: "Message not sent", path: "/contact/error" }];
+---
+<Base title="Message not sent | Ontum" description="Your message to Ontum could not be sent. Write to info@ontum.co." path="/contact/error" jsonLd={[ld.breadcrumbs(crumbs)]} noindex>
+  <Section tone="paper" id="hero">
+    <Breadcrumb crumbs={crumbs} />
+    <Heading level={1} size="display" lede="Something went wrong, and nothing was saved.">Message <Mark>not sent.</Mark></Heading>
+    <p>The form could not accept your message. Check that the name, email and message are filled in and the message is under 2000 characters, or write to info@ontum.co.</p>
+    <div class="hero-actions"><Button variant="mark" size="lg" href="/contact">Try the form again</Button></div>
+  </Section>
+</Base>

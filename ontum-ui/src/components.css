@@ -1,0 +1,299 @@
+/* Component rules. Colours only via var(); no hex/rgb literals (enforced by test). */
+
+.ot-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+  font-family: var(--ontum-font-sans); font-weight: 600; line-height: normal;
+  border: 1px solid transparent; cursor: pointer; text-decoration: none;
+  /* not `all`: the focus ring must not fade in */
+  transition: background var(--ontum-motion), color var(--ontum-motion), border-color var(--ontum-motion);
+  padding: 10px 18px; font-size: 14px; border-radius: var(--ontum-radius-md);
+}
+.ot-btn--sm { padding: 6px 12px; font-size: 13px; border-radius: var(--ontum-radius-sm); }
+.ot-btn--lg { padding: 14px 24px; font-size: 16px; border-radius: var(--ontum-radius-lg); }
+.ot-btn--primary   { background: var(--ontum-accent); color: var(--ontum-on-accent); }
+.ot-btn--primary:hover:not(:disabled):not(.is-disabled)   { background: var(--ontum-accent-hover); }
+.ot-btn--secondary { background: var(--ontum-surface); color: var(--ontum-heading); border-color: var(--ontum-border); }
+.ot-btn--secondary:hover:not(:disabled):not(.is-disabled) { background: var(--ontum-accent-soft); }
+.ot-btn--ghost     { background: transparent; color: var(--ontum-accent); }
+.ot-btn--ghost:hover:not(:disabled):not(.is-disabled)     { background: var(--ontum-accent-soft); }
+.ot-btn--mark      { background: var(--ontum-mark); color: var(--ontum-on-mark); }
+.ot-btn--mark:hover:not(:disabled):not(.is-disabled)      { background: var(--ontum-mark-hover); }
+.ot-btn:disabled, .ot-btn.is-disabled { opacity: 0.4; cursor: not-allowed; }
+.ot-btn.is-disabled { pointer-events: none; }
+.ot-btn:focus-visible { outline: 2px solid var(--ontum-focus); outline-offset: 2px; }
+
+.ot-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: var(--ontum-radius-pill);
+  font-family: var(--ontum-font-sans); font-size: 12px; font-weight: 600; line-height: 1.4;
+}
+.ot-badge__dot { width: 6px; height: 6px; border-radius: var(--ontum-radius-pill); background: currentColor; }
+.ot-badge--neutral { background: var(--ontum-info-bg);   color: var(--ontum-info-fg); }
+.ot-badge--live    { background: var(--ontum-ok-bg);     color: var(--ontum-ok-fg); }
+.ot-badge--warn    { background: var(--ontum-warn-bg);   color: var(--ontum-warn-fg); }
+.ot-badge--error   { background: var(--ontum-error-bg);  color: var(--ontum-error-fg); }
+.ot-badge--paused  { background: var(--ontum-paused-bg); color: var(--ontum-paused-fg); }
+
+.ot-stat {
+  background: var(--ontum-surface); border-radius: var(--ontum-radius-xl); padding: 18px;
+  box-shadow: var(--ontum-shadow-card); font-family: var(--ontum-font-sans); margin: 0;
+}
+.ot-stat__label, .ot-stat__value, .ot-stat__delta { margin: 0; }
+.ot-stat__label {
+  font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ontum-text-3); font-weight: 500; margin-bottom: 10px;
+}
+.ot-stat__value {
+  font-weight: 700; font-size: 34px; color: var(--ontum-heading);
+  letter-spacing: -0.01em; line-height: 1;
+}
+.ot-stat__delta { margin-top: 8px; font-size: 12px; font-weight: 500; color: var(--ontum-accent); }
+.ot-stat--good .ot-stat__delta { color: var(--ontum-stat-good); }
+.ot-stat--warn .ot-stat__delta { color: var(--ontum-stat-warn); }
+
+
+/* Indigo band: Section tone="indigo" and Footer. Re-maps the semantic layer so every component reads on it. */
+.ot-section--indigo, .ot-footer {
+  --ontum-bg: var(--ontum-indigo-900);
+  --ontum-surface: var(--ontum-indigo-800);
+  --ontum-text: var(--ontum-white);
+  --ontum-text-2: var(--ontum-indigo-100);
+  --ontum-text-3: var(--ontum-indigo-100);
+  --ontum-border: var(--ontum-indigo-600);
+  --ontum-border-strong: var(--ontum-indigo-100);
+  --ontum-accent: var(--ontum-lavender);
+  --ontum-accent-hover: var(--ontum-indigo-100);
+  --ontum-on-accent: var(--ontum-ink);
+  --ontum-accent-soft: var(--ontum-ink); /* hover wash: darker than the band so lavender text keeps >= 4.5:1 */
+  --ontum-heading: var(--ontum-white);
+  --ontum-stat-good: var(--ontum-mint);
+  --ontum-stat-warn: var(--ontum-pink);
+  --ontum-error-text: var(--ontum-pink);
+  --ontum-focus: var(--ontum-lavender);
+  background: var(--ontum-bg); color: var(--ontum-text);
+}
+
+.ot-card {
+  display: block; box-sizing: border-box; background: var(--ontum-surface); color: var(--ontum-text);
+  border-radius: var(--ontum-radius-xl); padding: 18px; box-shadow: var(--ontum-shadow-card);
+  font-family: var(--ontum-font-sans); text-decoration: none; transition: box-shadow var(--ontum-motion);
+}
+.ot-card--sm { padding: 12px; }
+.ot-card--lg { padding: 28px; }
+.ot-card--link:hover { box-shadow: var(--ontum-shadow-hero); }
+.ot-card--link:focus-visible { outline: 2px solid var(--ontum-focus); outline-offset: 2px; }
+
+.ot-section { font-family: var(--ontum-font-sans); padding: clamp(32px, 6vw, 72px) 24px; }
+.ot-section--paper { background: var(--ontum-bg); color: var(--ontum-text); }
+.ot-section--white { background: var(--ontum-surface); color: var(--ontum-text); }
+.ot-section__inner { margin: 0 auto; max-width: 1040px; }
+.ot-section__inner--narrow { max-width: 640px; }
+.ot-section__inner--wide { max-width: 1240px; }
+
+.ot-heading { font-family: var(--ontum-font-sans); color: var(--ontum-heading); }
+.ot-heading__eyebrow {
+  margin: 0 0 12px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ontum-accent); font-weight: 500;
+}
+.ot-heading__title { margin: 0; font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; }
+.ot-heading--display .ot-heading__title { font-size: clamp(34px, 5.5vw, 56px); }
+.ot-heading--hero .ot-heading__title { font-size: var(--ontum-fs-display-xl); line-height: 1.06; letter-spacing: -0.02em; }
+.ot-heading--hero .ot-heading__lede { margin-top: 16px; font-size: var(--ontum-fs-lede); max-width: 46ch; }
+.ot-heading--xl .ot-heading__title { font-size: clamp(28px, 4vw, 38px); }
+.ot-heading--lg .ot-heading__title { font-size: 22px; line-height: 1.2; }
+.ot-heading--md .ot-heading__title { font-size: 18px; line-height: 1.3; }
+.ot-heading__lede { margin: 14px 0 0; font-size: 16px; line-height: 1.5; color: var(--ontum-text-2); max-width: 60ch; }
+
+.ot-mark {
+  background: var(--ontum-mark); color: var(--ontum-on-mark);
+  padding: 0.05em 0.3em; border-radius: var(--ontum-radius-sm);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+/* Headline line-height (1.1) is shorter than the font's content box, so a wrapped
+   Mark's yellow would cover the descenders of the line above. Paint it under all
+   of the title's text instead. */
+.ot-heading__title { isolation: isolate; }
+.ot-heading__title .ot-mark { position: relative; z-index: -1; }
+
+.ot-field { display: grid; gap: 6px; font-family: var(--ontum-font-sans); }
+.ot-field__label { font-size: 13px; font-weight: 600; color: var(--ontum-text); }
+.ot-field__control {
+  font: inherit; font-size: 14px; box-sizing: border-box; width: 100%; padding: 10px 12px;
+  border: 1px solid var(--ontum-border-strong); border-radius: var(--ontum-radius-md);
+  background: var(--ontum-surface); color: var(--ontum-text);
+}
+textarea.ot-field__control { min-height: 96px; resize: vertical; }
+.ot-field__control::placeholder { color: var(--ontum-text-3); }
+.ot-field__control:focus-visible { outline: 2px solid var(--ontum-focus); outline-offset: 1px; }
+.ot-field__control[aria-invalid="true"] { border-color: var(--ontum-error-text); }
+.ot-field__control:disabled { opacity: 0.5; cursor: not-allowed; }
+.ot-field__hint, .ot-field__error { margin: 0; font-size: 13px; line-height: 1.4; }
+.ot-field__hint { color: var(--ontum-text-3); }
+.ot-field__error { color: var(--ontum-error-text); font-weight: 500; }
+
+.ot-callout {
+  font-family: var(--ontum-font-sans); font-size: 14px; line-height: 1.5;
+  padding: 14px 16px; border-radius: var(--ontum-radius-lg);
+}
+.ot-callout--info  { background: var(--ontum-info-bg);  color: var(--ontum-info-fg); }
+.ot-callout--ok    { background: var(--ontum-ok-bg);    color: var(--ontum-ok-fg); }
+.ot-callout--warn  { background: var(--ontum-warn-bg);  color: var(--ontum-warn-fg); }
+.ot-callout--error { background: var(--ontum-error-bg); color: var(--ontum-error-fg); }
+.ot-callout__title { margin: 0 0 4px; font-weight: 700; }
+.ot-callout__body > :first-child { margin-top: 0; }
+.ot-callout__body > :last-child { margin-bottom: 0; }
+
+.ot-quote {
+  margin: 0; background: var(--ontum-surface); color: var(--ontum-text); font-family: var(--ontum-font-sans);
+  border-radius: var(--ontum-radius-xl); padding: 24px; box-shadow: var(--ontum-shadow-card);
+}
+.ot-quote__text { margin: 0; font-size: 18px; line-height: 1.5; color: var(--ontum-text); }
+.ot-quote__text::before { content: "\201C" / ""; color: var(--ontum-accent); font-size: 1.6em; line-height: 0; vertical-align: -0.3em; margin-right: 2px; }
+.ot-quote__by { display: grid; gap: 2px; margin-top: 16px; font-size: 14px; }
+.ot-quote__name { color: var(--ontum-heading); font-weight: 600; }
+.ot-quote__who { color: var(--ontum-text-2); }
+
+.ot-logo { display: inline-flex; align-items: center; text-decoration: none; border-radius: var(--ontum-radius-sm); color: var(--ontum-logo); }
+.ot-logo__img { display: block; height: 32px; width: auto; }
+.ot-footer .ot-logo { color: inherit; }
+.ot-logo:focus-visible, .ot-header__link:focus-visible, .ot-header__summary:focus-visible, .ot-footer__link:focus-visible {
+  outline: 2px solid var(--ontum-focus); outline-offset: 2px;
+}
+
+.ot-header {
+  position: relative; background: var(--ontum-surface); color: var(--ontum-text);
+  border-bottom: 1px solid var(--ontum-border-soft); font-family: var(--ontum-font-sans);
+}
+.ot-header__bar { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 16px; max-width: 1040px; margin: 0 auto; }
+.ot-header__nav { margin-left: auto; }
+.ot-header__menu { display: block; }
+.ot-header__summary {
+  list-style: none; cursor: pointer; padding: 8px 12px; border-radius: var(--ontum-radius-sm);
+  font-size: 14px; font-weight: 600; color: var(--ontum-heading); border: 1px solid var(--ontum-border);
+}
+.ot-header__summary::-webkit-details-marker { display: none; }
+.ot-header__list {
+  position: absolute; left: 0; right: 0; top: 100%; z-index: 10; margin: 0; padding: 8px 16px 12px; list-style: none;
+  background: var(--ontum-surface); border-bottom: 1px solid var(--ontum-border-soft); box-shadow: var(--ontum-shadow-hero);
+  display: grid; gap: 2px;
+}
+.ot-header__link {
+  display: block; padding: 10px 12px; border-radius: var(--ontum-radius-sm); font-size: 14px; font-weight: 500;
+  color: var(--ontum-text-2); text-decoration: none; transition: background var(--ontum-motion);
+}
+.ot-header__link:hover { background: var(--ontum-accent-soft); color: var(--ontum-heading); }
+.ot-header__link[aria-current="page"] { background: var(--ontum-accent-soft); color: var(--ontum-heading); }
+@media (min-width: 720px) {
+  .ot-header__bar { padding: 0 24px; gap: 18px; }
+  .ot-header__nav { margin: 0 auto 0 24px; }
+  .ot-header__link { padding: 8px 12px; }
+}
+/* Inline nav only where a closed <details> can still show its content (::details-content). Elsewhere the Menu toggle stays at every width, so the links are never unreachable. */
+@supports selector(::details-content) {
+  @media (min-width: 720px) {
+    .ot-header__summary { display: none; }
+    .ot-header__menu::details-content { content-visibility: visible; display: block; }
+    .ot-header__list { position: static; display: flex; gap: 4px; padding: 0; background: none; border: 0; box-shadow: none; }
+  }
+}
+
+.ot-footer { font-family: var(--ontum-font-sans); padding: 40px 24px 28px; }
+.ot-footer__inner { max-width: 1040px; margin: 0 auto; display: grid; gap: 28px; }
+.ot-footer__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; }
+.ot-footer__title { margin: 0 0 10px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--ontum-accent); }
+.ot-footer__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.ot-footer__link { color: var(--ontum-text-2); font-size: 14px; text-decoration: none; border-radius: var(--ontum-radius-sm); }
+.ot-footer__link:hover { color: var(--ontum-white); text-decoration: underline; }
+.ot-footer__legal { margin: 0; padding-top: 18px; border-top: 1px solid var(--ontum-border); font-size: 13px; color: var(--ontum-text-2); }
+
+/* CSS-only table (no component): <table class="ot-table"> */
+.ot-table { width: 100%; border-collapse: collapse; font-family: var(--ontum-font-sans); font-size: 14px; color: var(--ontum-text); }
+.ot-table th {
+  text-align: left; padding: 10px 12px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  font-weight: 500; color: var(--ontum-text-3); border-bottom: 1px solid var(--ontum-border);
+}
+.ot-table td { padding: 12px; border-bottom: 1px solid var(--ontum-border-soft); }
+
+/* CSS-only FAQ: <div class="ot-faq"> of <details class="ot-faq__item"> */
+.ot-faq { display: grid; gap: 8px; font-family: var(--ontum-font-sans); color: var(--ontum-text); }
+.ot-faq__item { background: var(--ontum-surface); border: 1px solid var(--ontum-border-soft); border-radius: var(--ontum-radius-md); }
+.ot-faq__q { padding: 14px 16px; cursor: pointer; font-size: 16px; font-weight: 600; color: var(--ontum-heading); border-radius: var(--ontum-radius-md); }
+.ot-faq__q:focus-visible { outline: 2px solid var(--ontum-focus); outline-offset: 2px; }
+.ot-faq__item[open] > .ot-faq__q { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.ot-faq__a { margin: 0; padding: 0 16px 16px; font-size: 15px; line-height: 1.6; color: var(--ontum-text); }
+
+/* CSS-only breadcrumb: <nav class="ot-breadcrumb" aria-label="Breadcrumb"><ol class="ot-breadcrumb__list"> */
+.ot-breadcrumb { font-family: var(--ontum-font-sans); font-size: 13px; margin-bottom: 20px; }
+.ot-breadcrumb__list { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 8px; color: var(--ontum-text-3); }
+.ot-breadcrumb__list li + li::before { content: "/"; margin-right: 8px; color: var(--ontum-text-3); }
+.ot-breadcrumb__link { color: var(--ontum-accent); text-decoration: none; border-radius: var(--ontum-radius-sm); }
+.ot-breadcrumb__link:hover { text-decoration: underline; }
+.ot-breadcrumb__link:focus-visible { outline: 2px solid var(--ontum-focus); outline-offset: 2px; }
+
+/* Hero: text column left, media right; stacks (text first) under 900px. */
+.ot-hero { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 900px) { .ot-hero:has(> :nth-child(2)) { grid-template-columns: 7fr 5fr; gap: 48px; } }
+
+@media (prefers-reduced-motion: reduce) { [class*="ot-"] { transition: none !important; } }
+
+/* Bento: 4 columns from 900px, one on phones. Tile = media radius lock (2xl). Fills are fixed palette tones with their own text
+   colour, so they read the same in light and dark. */
+.ot-bento { display: grid; gap: 16px; margin-top: 24px; }
+.ot-tile { position: relative; border-radius: var(--ontum-radius-2xl); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 200px; padding: 24px; color: var(--ontum-ink); font-family: var(--ontum-font-sans); }
+.ot-tile h3 { margin: 0; font-size: var(--ontum-fs-title-md); line-height: 1.2; font-weight: 700; color: inherit; }
+.ot-tile p { margin: 8px 0 0; max-width: 44ch; color: inherit; }
+.ot-tile a { color: inherit; text-decoration: none; }
+.ot-tile a::after { content: ""; position: absolute; inset: 0; }
+.ot-tile--link h3::after { content: " \2192"; }
+.ot-tile--indigo { background: var(--ontum-indigo-900); color: var(--ontum-white); }
+.ot-tile--indigo p { color: var(--ontum-indigo-100); }
+.ot-tile--sky { background: var(--ontum-sky-300); }
+.ot-tile--mint { background: var(--ontum-mint); color: var(--ontum-on-mint); }
+.ot-tile--sand { background: var(--ontum-sand); color: var(--ontum-on-sand); }
+.ot-tile--lav { background: var(--ontum-lavender); }
+.ot-tile--paper { background: var(--ontum-surface-sunk); color: var(--ontum-text); }
+.ot-tile--media { padding: 0; justify-content: flex-start; min-height: 340px; } /* the tone fills the text panel too, so photo and copy read as one tile */
+.ot-tile__media { position: relative; flex: 1 1 0; min-height: 200px; }
+.ot-tile__media > :where(figure, picture, img, video, canvas) { margin: 0; }
+.ot-tile__media img, .ot-tile__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.ot-tile__media figcaption { position: absolute; top: 12px; left: 12px; max-width: calc(100% - 24px); margin: 0; padding: 4px 10px; border-radius: var(--ontum-radius-pill); background: var(--ontum-surface); color: var(--ontum-text-2); font-size: 12px; font-weight: 500; line-height: 1.4; }
+.ot-tile__body { padding: 20px 24px; }
+.ot-tile a:focus-visible { outline: 3px solid var(--ontum-focus); outline-offset: 3px; }
+.ot-tile { transition: translate .2s ease, box-shadow .2s ease; } /* translate, not transform: page reveal animations own transform */
+@media (hover: hover) { .ot-tile:hover { translate: 0 -4px; box-shadow: 0 12px 28px rgba(41, 49, 113, 0.18); } }
+@supports selector(:has(*)) {
+  .ot-tile:has(a:focus-visible) { outline: 3px solid var(--ontum-focus); outline-offset: 3px; }
+  .ot-tile a:focus-visible { outline: none; }
+}
+@media (min-width: 900px) {
+  .ot-bento { grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(240px, auto); }
+  .ot-tile--media { min-height: 0; }
+  .ot-tile--2x1 { grid-column: span 2; }
+  .ot-tile--1x2 { grid-row: span 2; }
+  .ot-tile--2x2 { grid-column: span 2; grid-row: span 2; }
+  .ot-tile--3x1 { grid-column: span 3; }
+  .ot-tile--4x1 { grid-column: span 4; }
+  .ot-tile--3x2 { grid-column: span 3; grid-row: span 2; }
+  /* a wide tile with media reads as image left, text right */
+  .ot-tile--media.ot-tile--4x1 { flex-direction: row; }
+  .ot-tile--4x1 > .ot-tile__media { flex: 0 0 40%; }
+  .ot-tile--4x1 > .ot-tile__body { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; }
+  /* a media-only tile lets the grid set the size */
+  .ot-tile__media > .ot-media, .ot-tile__media > .ot-media > .ot-media__box { height: 100%; aspect-ratio: auto; border-radius: 0; }
+}
+
+/* MediaFrame: the box reserves its aspect ratio; children stack and fill it (poster picture first, video or canvas over it). */
+.ot-media { margin: 0; font-family: var(--ontum-font-sans); }
+.ot-media__box { position: relative; overflow: hidden; border-radius: var(--ontum-radius-2xl); background: var(--ontum-surface-sunk); aspect-ratio: 16 / 9; }
+.ot-media--4x5 > .ot-media__box { aspect-ratio: 4 / 5; }
+.ot-media--4x3 > .ot-media__box { aspect-ratio: 4 / 3; }
+.ot-media--9x16 > .ot-media__box { aspect-ratio: 9 / 16; }
+@media (max-width: 899px) {
+  .ot-media--n-16x9 > .ot-media__box { aspect-ratio: 16 / 9; }
+  .ot-media--n-4x5 > .ot-media__box { aspect-ratio: 4 / 5; }
+  .ot-media--n-4x3 > .ot-media__box { aspect-ratio: 4 / 3; }
+  .ot-media--n-9x16 > .ot-media__box { aspect-ratio: 9 / 16; }
+}
+.ot-media__box > :where(picture, img, video, canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.ot-media__box :where(img, video, canvas) { object-fit: cover; }
+.ot-media > figcaption { margin-top: 8px; font-size: 14px; color: var(--ontum-text-2); }

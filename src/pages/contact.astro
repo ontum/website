@@ -1,44 +1,49 @@
 ---
-import Contactform from "@components/contactform.astro";
-import Container from "@components/container.astro";
-import Sectionhead from "@components/sectionhead.astro";
-import Layout from "@layouts/Layout.astro";
-import { Icon } from "astro-icon";
+import { Section, Heading, Mark, Button, Field } from "@ontum/ui";
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { site } from "../data/site";
+import * as ld from "../data/schema";
+
+// The form is plain HTML posting to the contact Lambda's Function URL (set per Amplify branch). It works with JS off.
+// Unset in local builds: a reserved non-resolving host, so a stray submit fails loudly instead of going nowhere.
+const action = import.meta.env.PUBLIC_CONTACT_URL || "https://contact.invalid/";
+// On Amplify (AWS_BRANCH is set) a missing URL would ship a form that goes nowhere: fail the build instead.
+if (!import.meta.env.PUBLIC_CONTACT_URL && process.env.AWS_BRANCH) throw new Error("PUBLIC_CONTACT_URL is not set for branch " + process.env.AWS_BRANCH);
+const crumbs = [{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }];
+const roles: [string, string][] = [["funder-ngo", "Funder or NGO"], ["school", "School"], ["knowledge-centre", "Knowledge centre"], ["learner", "Learner"], ["device-financing", "Device financing"], ["other", "Other"]];
 ---
-
-<Layout title="Contact">
-  <Container>
-    <Sectionhead>
-      <Fragment slot="title">Contact</Fragment>
-      <Fragment slot="desc">We are a here to help.</Fragment>
-    </Sectionhead>
-
-    <div class="grid md:grid-cols-2 gap-10 mx-auto max-w-5xl mt-16">
-      <div>
-        <h2 class="font-medium text-2xl text-gray-800">Contact</h2>
-        <p class="text-lg leading-relaxed text-slate-500 mt-3">
-          Have something to say? We are here to help. Fill up the form or send
-          email or call phone.
-        </p>
-        <div class="mt-5">
-          <div class="flex items-center mt-2 space-x-2 text-gray-600">
-            <Icon class="text-gray-400 w-4 h-4" name="uil:map-marker" />
-            <span>1734 Sanfransico, CA 93063</span>
-          </div><div class="flex items-center mt-2 space-x-2 text-gray-600">
-            <Icon class="text-gray-400 w-4 h-4" name="uil:envelope" /><a
-              href="mailto:contact@ontum.co"
-              >contact@ontum.co</a
-            >
-          </div><div class="flex items-center mt-2 space-x-2 text-gray-600">
-            <Icon class="text-gray-400 w-4 h-4" name="uil:phone" /><a
-              href="tel:+1 (987) 4587 899">+1 (987) 4587 899</a
-            >
-          </div>
+<Base title="Talk to Ontum: book a Kul demo or ask a question" description="Book a demo of Kul or ask us anything. Tell us about your school, programme or organisation and we reply from info@ontum.co." path="/contact" jsonLd={[ld.breadcrumbs(crumbs)]}>
+  <PageHero crumbs={crumbs} h1="Talk" h1Mark="to us." lede="Book a demo or ask a question." cta={false} answer={`Tell us about your school, programme or organisation and we will reply from ${site.email}. Book a demo of Kul, ask a question, or ask about Kavach device financing. The form works without JavaScript, and your message is stored in AWS in Mumbai and emailed to our team.`} />
+  <Section tone="white" id="form" width="narrow">
+    <form class="form" method="post" action={action}>
+      <div class="pair">
+        <Field id="name" name="name" label="Your name" required maxLength={100} autoComplete="name" />
+        <Field id="org" name="org" label="Organisation" maxLength={150} autoComplete="organization" />
+      </div>
+      <div class="pair">
+        <Field id="email" name="email" type="email" label="Email" required maxLength={254} autoComplete="email" />
+        <Field id="phone" name="phone" type="tel" label="Phone (optional)" maxLength={30} autoComplete="tel" />
+      </div>
+      <div class="pair">
+        <div class="ot-field">
+          <label class="ot-field__label" for="role">I am a</label>
+          <select class="ot-field__control" id="role" name="role" required>
+            {roles.map(([v, l]) => <option value={v}>{l}</option>)}
+          </select>
+        </div>
+        <div class="ot-field">
+          <label class="ot-field__label" for="type">I would like to</label>
+          <select class="ot-field__control" id="type" name="type" required>
+            <option value="demo">Book a demo</option>
+            <option value="question">Ask a question</option>
+          </select>
         </div>
       </div>
-      <div>
-        <Contactform />
-      </div>
-    </div>
-  </Container>
-</Layout>
+      <Field id="message" name="message" multiline label="Message" required maxLength={2000} rows={6} />
+      <div class="hp" aria-hidden="true"><label for="hp_extra">Leave this empty</label><input id="hp_extra" name="hp_extra" type="text" tabindex="-1" autocomplete="off" /></div>
+      <div><Button variant="mark" size="lg" type="submit">Send</Button></div>
+      <p>Prefer email? Write to <a href={`mailto:${site.email}`}>{site.email}</a>. See how we handle your message in our <a href="/privacy">privacy notice</a>.</p>
+    </form>
+  </Section>
+</Base>

@@ -1,0 +1,31 @@
+# Ontum
+
+> Ontum Education builds learning technology that works with no internet: Kul, a palm-sized learning box with its own Wi-Fi, plus OnBoardAI and Kavach. Based in Bangalore, India. Contact: info@ontum.co.
+
+## Products
+
+- [Kul](https://www.ontum.co/kul): A palm-sized box with its own Wi-Fi. Learners open lessons on their phones, no internet needed, tracked with xAPI.
+- [OnBoardAI](https://www.ontum.co/onboardai): A mentor-led AI learning program. An AI mentor guides each student through skill-based learning and never does the work for them.
+- [Kavach](https://www.ontum.co/kavach): Controls the Android tablets and phones you hand out: lock them to approved apps, monitor the fleet and message every device from one dashboard.
+- [FinanceShield](https://www.ontum.co/kavach/financeshield): Keeps a phone sold on installments tied to its payment plan.
+- [Content services](https://www.ontum.co/content-services): Loading, localising and curriculum-mapping content for Kul.
+
+## Who it is for
+
+- [Schools](https://www.ontum.co/schools): A full learning platform in a classroom with no internet.
+- [NGOs and funders](https://www.ontum.co/ngos): Run learning programmes where the internet does not reach, and show funders what changed with learner-wise xAPI records.
+
+## Proof
+
+- [Deployments](https://www.ontum.co/deployments): Where Kul and Kavach run today.
+- [Jinja, Uganda](https://www.ontum.co/deployments/jinja-uganda): Teacher-training courses on Kul boxes in four schools.
+- [Kenya, FCDC](https://www.ontum.co/deployments/kenya-fcdc): Grade 6 learners in Kenya's frontier counties.
+- [Kosh](https://www.ontum.co/deployments/kosh): Ontum's earlier digital learning deployments across Indian states.
+- [Compare Kul](https://www.ontum.co/compare): Sourced comparisons with Kolibri, RACHEL and Internet-in-a-Box.
+
+## Company
+
+- [About](https://www.ontum.co/about): The team, vision and mission.
+- [Blog](https://www.ontum.co/blog): Writing from the Ontum team on offline learning, teachers and schools.
+- [Contact](https://www.ontum.co/contact): Book a demo or ask a question.
+- [Privacy](https://www.ontum.co/privacy): What the contact form collects and how analytics works.

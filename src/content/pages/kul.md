@@ -1,0 +1,66 @@
+---
+path: "/kul"
+crumb: "Kul"
+parent: [{ name: "Products", path: "/products" }]
+ld: kul
+title: "Kul: offline learning box for schools, no internet needed"
+description: "A palm-sized box with its own Wi-Fi. Learners open lessons on their phones, no internet needed, tracked with xAPI. From ₹15,000 per box."
+image: "kul-box-render"
+media: [tour, connect, map]
+h1: "Offline learning"
+h1Mark: "in a box."
+secondary: { label: "How it works", href: "#how" }
+lede: "Kul turns any classroom into a connected classroom, with no internet."
+answer: "Kul is a palm-sized box that makes its own Wi-Fi hotspot. Learners and teachers connect with the browser on their own phones or laptops, with no internet and no data costs, and open a full learning platform. Courses are preloaded on the box, and every attempt, completion and time on task is recorded with xAPI."
+price:
+  label: "Kul box"
+  value: "From ₹15,000 per box"
+  note: "Hardware included. Project pricing on request."
+steps:
+  - title: "Load the content"
+    text: "Courses load before the box ships. It takes PDFs, slides, video, audio, HTML5, spreadsheets and Scratch-style coding, and works with SCORM + xAPI."
+  - title: "Switch it on"
+    text: "The box sends out its own Wi-Fi. There is no internet, router or ISP to set up, only a power source."
+  - title: "Open a browser"
+    text: "Learners connect with their own phone or laptop, stream or download a course, finish it offline and sync progress to the box later."
+features:
+  - title: "No data costs"
+    icon: "currency-inr"
+    text: "Learners use the box's Wi-Fi, so nothing comes out of a data plan."
+  - title: "Works with no internet"
+    icon: "wifi-slash"
+    text: "Lessons run from the box, so they keep working where there is no connection, ISP or router."
+  - title: "Your own devices"
+    icon: "device-mobile"
+    text: "Learners use the phones and laptops they have. No new screens to buy."
+  - title: "Two ways to teach"
+    icon: "chalkboard-teacher"
+    text: "One to one over the hotspot, or drive the classroom TV for group teaching."
+  - title: "SCORM + xAPI"
+    icon: "file-zip"
+    text: "Standard content formats in, standard learning records out."
+  - title: "Proof it worked"
+    icon: "chart-line-up"
+    text: "Learner-wise progress, usage data and dashboards show who learned what."
+faqs:
+  - q: "What is an offline learning management system?"
+    a: "It is a learning platform that runs on a device in the room instead of on the internet. Kul is one: courses, learners and progress records all live on the box."
+  - q: "How does Kul work without internet?"
+    a: "The box creates its own Wi-Fi hotspot. Learners join it and use the browser on their own phone or laptop, so no internet connection or app store is involved."
+  - q: "Can I use Kul with a classroom TV?"
+    a: "Yes. Kul has a classroom mode where the teacher drives a TV for group teaching, as well as a one-to-one mode over the hotspot."
+  - q: "What content formats does Kul support?"
+    a: "PDF, slides, video, audio, interactive HTML5, spreadsheets and Scratch-style coding, along with SCORM + xAPI."
+  - q: "How is progress tracked?"
+    a: "Kul records xAPI statements on the box: attempts, completion and time on task, for each learner. Learners can finish a course offline at home and their progress syncs back to the box later."
+  - q: "Which languages does Kul support?"
+    a: "Content has been loaded in English, Kannada and Hindi."
+  - q: "How much does Kul cost?"
+    a: "From ₹15,000 per box, which includes the hardware. Project pricing is on request, so talk to us."
+moreTitle: "Used in Jinja, Uganda"
+cites:
+  - "labs/localbox/docs/research/ontum-website-decisions.md:9"
+  - "labs/localbox/docs/research/ontum-website-deck-content.md:58"
+  - "labs/localbox/docs/research/ontum-website-deck-content.md:62-63"
+---
+Kul has been used for teacher training in Jinja, Uganda, with Aprender and JET across four schools. Teachers set up the boxes themselves after central training, downloaded courses to their own devices, completed them offline at home and synced back.

@@ -1,0 +1,177 @@
+---
+import { getCollection, render } from "astro:content";
+import { Section, Heading, Bento, BentoTile } from "@ontum/ui";
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import PageHero from "../components/PageHero.astro";
+import Tiles from "../components/Tiles.astro";
+import Rows from "../components/Rows.astro";
+import Img from "../components/Img.astro";
+import { COMPOSITIONS, hasBento } from "../data/bento";
+import Connect from "../components/Connect.astro";
+import Tour from "../components/Tour.astro";
+import Totals from "../components/Totals.astro";
+import DeployMap from "../components/DeployMap.astro";
+import { site, cta } from "../data/site";
+import * as ld from "../data/schema";
+import images from "../data/images.json";
+import { rawImages } from "../data/proof";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("pages");
+  const paths = entries.map((e) => e.data.path);
+  const dup = paths.find((p, i) => paths.indexOf(p) !== i);
+  if (dup) throw new Error(`Duplicate page path: ${dup}`);
+  return entries.map((entry) => ({ params: { slug: entry.data.path === "/" ? undefined : entry.data.path.slice(1) }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const fmt = (s: string) => new Date(s).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+// Index pages list one collection after the hero.
+const listItems = d.list === "deployments"
+  ? (await getCollection("deployments")).map((e) => ({ href: `/deployments/${e.id}`, title: e.data.crumb, text: e.data.card }))
+  : d.list === "compare"
+  ? (await getCollection("compare")).map((e) => ({ href: `/compare/${e.id}`, title: e.data.crumb, text: e.data.card }))
+  : d.list === "blog"
+  ? (await getCollection("blog")).sort((a, b) => b.data.date.localeCompare(a.data.date)).map((e) => ({ href: `/blog/${e.id}`, title: e.data.title, text: `${e.data.author}, ${fmt(e.data.date)}` }))
+  : [];
+const path = d.path;
+// hand-written <img> in the body goes through the same gate as the blog (cwd is the site root for every build)
+rawImages(entry.body ?? "", images, path, (f) => existsSync(join(process.cwd(), f)));
+const crumbs = path === "/" ? [] : [{ name: "Home", path: "/" }, ...d.parent, { name: d.crumb ?? d.h1, path }];
+const isAbout = d.ld === "about";
+const app = () => ld.softwareApp({ name: d.crumb ?? d.h1, description: d.description, path, category: "BusinessApplication" });
+
+const typed: Record<string, object[]> = {
+  home: [ld.organization(), ld.website()],
+  about: [ld.organization(), ld.website(), ...ld.people()],
+  kul: [{
+    "@context": "https://schema.org",
+    "@type": ["Product", "SoftwareApplication"],
+    name: "Kul", description: d.description, url: site.url + path,
+    brand: { "@type": "Brand", name: site.name },
+    applicationCategory: "EducationalApplication", operatingSystem: "Android",
+    offers: { "@type": "AggregateOffer", priceCurrency: "INR", lowPrice: 15000 },
+  }],
+  onboardai: [{ ...ld.softwareApp({ name: "OnBoardAI", description: d.description, path, type: "WebApplication", category: "EducationalApplication" }), operatingSystem: "Web" }],
+  kavach: [app()],
+  service: [ld.service({ name: d.crumb ?? d.h1, description: d.description, path })],
+  page: [],
+};
+// Home has no BreadcrumbList: a one-item trail is meaningless.
+const jsonLd = [...typed[d.ld], ...(crumbs.length ? [ld.breadcrumbs(crumbs)] : []), ...(d.faqs.length ? [ld.faqPage(d.faqs)] : [])];
+let tone = 0;
+const layoutOf = (n: number) => (hasBento(n) ? `bento-${COMPOSITIONS[n][0]}` : "list");
+const next = () => (tone++ % 2 === 0 ? "white" : "paper") as "white" | "paper";
+---
+<Base title={d.title} description={d.description} path={path} jsonLd={jsonLd}>
+  <PageHero crumbs={crumbs} h1={d.h1} h1Mark={d.h1Mark} lede={d.lede} answer={d.answer} secondary={d.secondary} price={d.price} image={d.image} imageBelow={d.imageBelow} logo={isAbout} connect={d.heroConnect} shortTitle={d.shortTitle} />
+
+  {listItems.length > 0 && (
+    <Section tone="white" id="list" width="wide" data-layout="list">
+      {d.list === "deployments" && <Totals keys={["teachers", "records", "completions", "schools", "boxes"]} optional />}
+      {d.list === "deployments" && <DeployMap />}
+      <Rows items={listItems} />
+    </Section>
+  )}
+
+  {d.cards.length > 0 && (
+    <Section tone={next()} id="start" width="wide" data-layout={layoutOf(d.cards.length)}>
+      {d.cardsTitle && <Heading level={2} size="xl">{d.cardsTitle}</Heading>}
+      {hasBento(d.cards.length) ? <Tiles items={d.cards} /> : <Rows items={d.cards} />}
+    </Section>
+  )}
+
+  {d.media.includes("tour") && (
+    <Section tone="indigo" id="tour" width="wide" data-layout="bleed">
+      <div class="band">
+        <div>
+          <Heading level={2} size="xl">See Kul work offline</Heading>
+          <p class="band__text">Press play to see one box turn a TV and phones into a classroom.</p>
+        </div>
+        <Tour />
+      </div>
+    </Section>
+  )}
+
+  {d.media.includes("connect") && (
+    <Section tone={next()} id="connect" width="wide" data-layout="bento-F">
+      <Heading level={2} size="xl">Kul connects your devices</Heading>
+      <Bento data-items="2" data-composition="F">
+        <BentoTile span="3x2" tone="paper"><Connect slot="media" /></BentoTile>
+        <BentoTile span="1x2" tone="indigo" title="One box, every screen" href={path === "/kul" ? undefined : "/kul"}>
+          <p>Phones, laptops and TVs join the box's own Wi-Fi. Lessons play from the box, with no internet.</p>
+        </BentoTile>
+      </Bento>
+    </Section>
+  )}
+
+  {d.steps.length > 0 && (
+    <Section tone={next()} id="how" width="wide" data-layout="list">
+      <Heading level={2} size="xl">{d.stepsTitle}</Heading>
+      <Rows items={d.steps} ordered />
+    </Section>
+  )}
+
+  {d.features.length > 0 && (
+    <Section tone={next()} id="features" width="wide" data-layout={layoutOf(d.features.length)}>
+      <Heading level={2} size="xl">{d.featuresTitle}</Heading>
+      {hasBento(d.features.length) ? <Tiles items={d.features} offset={d.cards.length > 0 ? 2 : 0} /> : <Rows items={d.features} />}
+    </Section>
+  )}
+
+  {d.media.includes("map") && (
+    <Section tone={next()} id="map" width="wide" data-layout="map">
+      <Heading level={2} size="xl">Where our boxes are in use</Heading>
+      <DeployMap />
+      <p class="map-more"><a href="/deployments">See every deployment</a></p>
+    </Section>
+  )}
+
+  {isAbout && (
+    <Section tone={next()} id="vision" width="wide" data-layout="bento-A">
+      <Heading level={2} size="xl">Vision and mission</Heading>
+      <Tiles items={[{ title: "Vision", text: site.vision, image: "kenya-classroom" }, { title: "Mission", text: site.mission, icon: "target" }, { title: "Our name", text: site.nameLine, icon: "quotes" }]} />
+    </Section>
+  )}
+
+  {isAbout && (
+    <Section tone={next()} id="team" width="wide" data-layout="list">
+      <Heading level={2} size="xl">Team</Heading>
+      <ul class="team" role="list">
+        {site.team.map((t) => <li><Img id={t.photo} sizes="(min-width: 768px) 240px, 60vw" /><h3>{t.name}</h3><p class="team-role">{t.role}</p><p>{t.bio}</p></li>)}
+      </ul>
+    </Section>
+  )}
+
+  {isAbout && (
+    <Section tone={next()} id="facts" width="wide" data-layout="facts">
+      <Heading level={2} size="xl">Company facts</Heading>
+      <dl class="stack">
+        <div><dt>Legal name</dt><dd>{site.legalName}</dd></div>
+        <div><dt>Founded</dt><dd>{new Date(site.foundingDate).getUTCFullYear()}, {site.addressParts.addressRegion}</dd></div>
+        <div><dt>Address</dt><dd>{site.address}</dd></div>
+        <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+      </dl>
+    </Section>
+  )}
+
+  {entry.body?.trim() && (
+    <Section tone={next()} id="more" width="wide" data-layout="prose">
+      {d.moreTitle && <Heading level={2} size="xl">{d.moreTitle}</Heading>}
+      <div class="prose"><Content /></div>
+    </Section>
+  )}
+
+  {d.faqs.length > 0 && (
+    <Section tone={next()} id="faq" width="narrow" data-layout="faq">
+      <Heading level={2} size="xl">Questions</Heading>
+      <Faq faqs={d.faqs} />
+    </Section>
+  )}
+</Base>
+

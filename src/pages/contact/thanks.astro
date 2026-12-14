@@ -1,0 +1,16 @@
+---
+import { Section, Heading, Mark, Button } from "@ontum/ui";
+import Base from "../../layouts/Base.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import * as ld from "../../data/schema";
+
+const crumbs = [{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }, { name: "Thanks", path: "/contact/thanks" }];
+---
+<Base title="Message sent | Ontum" description="Your message to Ontum has been sent." path="/contact/thanks" jsonLd={[ld.breadcrumbs(crumbs)]} noindex>
+  <Section tone="paper" id="hero">
+    <Breadcrumb crumbs={crumbs} />
+    <Heading level={1} size="display" lede="Thank you. We will reply from info@ontum.co.">Message <Mark>sent.</Mark></Heading>
+    <p>Your message has reached our team. If you do not hear from us, write to info@ontum.co.</p>
+    <div class="hero-actions"><Button variant="mark" size="lg" href="/">Back to home</Button></div>
+  </Section>
+</Base>
